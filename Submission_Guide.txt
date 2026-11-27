@@ -1,0 +1,20 @@
+KINETIX-3R — FINAL SUBMISSION GUIDE
+
+Project title: Design and Kinematic Simulation of a 3-DOF Robotic Manipulator for Automated Pick-and-Place Operations
+Domain: Robotics
+Project level: Completed / Demonstrated (if the portal accepts the scoped virtual kinematic demonstration); otherwise Ongoing / In-progress against the full original CAD/simulator specification.
+Start date: 27-11-2026, if this was your actual project start date.
+
+Objective:
+To design and develop a virtual three-degree-of-freedom robotic manipulator capable of automated pick-and-place operations using forward and inverse kinematics. The project evaluates workspace reachability, trajectory planning and end-effector positioning consistency through computational modelling and 3D simulation.
+
+Methodology:
+Standard Denavit-Hartenberg modelling and analytical forward and inverse kinematics are implemented in Python using NumPy and Matplotlib. Minimum-jerk Cartesian trajectories and joint-limit checks guide a virtual pick-and-place cycle. Automated numerical tests validate geometry, reachability, reconstruction and payload transfer. A hand-authored URDF is checked at XML level.
+
+Expected outcome / impact:
+A functional virtual robotic manipulator demonstrates automated payload transfer over a 15.60 s cycle, with 7/7 numerical validation tests passed. The simulation provides a low-cost framework for robotic design studies and future physical implementation. Numerical consistency does not establish hardware accuracy, grasp stability or collision-free operation.
+
+Links: Upload the report PDF, source repository, shared folder and GIF/PPT to your own Google Drive/GitHub as applicable. Grant viewer access and test each link in an incognito window. Do not invent URLs. For the direct supporting document upload, use KINETIX-3R_Submission.zip or the PDF. The full ZIP exceeds 10 MB.
+
+Walkthrough (about 90 seconds):
+My project KINETIX-3R is a virtual three-degree-of-freedom robotic manipulator for automated pick-and-place. The base rotates about the vertical axis while the shoulder and elbow move in the radial plane. The model uses standard DH transformations and an analytical inverse kinematics solver that checks both signed radial branches and joint limits. I defined pick, lift, transfer and place waypoints and interpolated straight Cartesian segments with minimum-jerk timing. The animation shows a virtual payload being picked, transferred, released and the arm returning home. The corrected run includes 781 samples over 15.60 seconds and a path length of 902.020 mm. All seven validation tests passed, including 2,000 randomized IK reconstructions. The near-zero errors reflect floating-point numerical consistency, not measured mechanical precision. A URDF was checked mathematically, but physical dynamics, collision checking, CAD export and dedicated simulator testing remain future work.

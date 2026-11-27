@@ -1,0 +1,46 @@
+VALIDATION SUMMARY - 3-DOF manipulator pick-and-place (kinematic simulation)
+==============================================================================
+Scope: kinematics only. Forces, torques, collisions and grasp dynamics are NOT modelled or validated.
+All values below are computed by this script from the implementation.
+
+Geometry [mm]: base height H = 100, L1 = 200, L2 = 150, max reach from shoulder = 350
+Random seed: 42   |   Trajectory sample time: 0.02 s   |   Samples: 781
+
+JOINT LIMITS (documented design choice) and utilisation along the trajectory [deg]
+  theta1 (base yaw)          limits [ -170.0,   170.0]   used [   0.00,   63.43]
+  theta2 (shoulder pitch)    limits [  -30.0,   120.0]   used [  27.60,   56.16]
+  theta3 (elbow pitch)       limits [ -150.0,   -10.0]   used [-110.38,  -90.00]
+
+Home posture q = [0.0, 45.0, -90.0] deg -> TCP = [247.487, 0.0, 135.355] mm
+
+AUTOMATED TESTS
+[PASS] FK: analytical vs DH-matrix agreement (2000 random configs)
+       max |difference| = 1.172e-13 mm
+[PASS] IK -> FK reconstruction (random configs, elbow-up branch)
+       2000/2000 solved; max Cartesian error = 2.593e-13 mm; max joint difference (non-unique IK; not a failure criterion) = 1.800e+02 deg
+[PASS] Reachability of all task waypoints (and every trajectory sample)
+       Home: OK (shoulder dist 250.0 mm, q = [0.0, 45.0, -90.0] deg) | Pick: OK (shoulder dist 229.1 mm, q = [26.57, 27.6, -99.59] deg) | Lift: OK (shoulder dist 229.1 mm, q = [26.57, 52.81, -99.59] deg) | Transfer: OK (shoulder dist 229.1 mm, q = [63.43, 52.81, -99.59] deg) | Place: OK (shoulder dist 229.1 mm, q = [63.43, 27.6, -99.59] deg)
+[PASS] Unreachable target rejection + numerical tolerance
+       5/5 bad targets rejected; boundary target at max reach accepted with tolerance: True
+[PASS] Link length consistency (DH frame origins)
+       max |L1 err| = 5.68e-14, |L2 err| = 8.53e-14, shoulder offset err = 0.00e+00 mm; max shoulder-TCP distance = 348.674 mm (<= 350)
+[PASS] Virtual pick-and-place completed
+       payload drift before grasp = 0.0e+00 mm; payload-TCP offset while carried = 0.0e+00 mm; drift after release = 0.0e+00 mm; final placement error = 6.355e-14 mm; return-to-home error = 2.850e-14 mm; stage order correct: True
+[PASS] URDF geometry/limits consistent with DH model (XML-level check only)
+       max TCP difference = 1.22e-13 mm; limits match: True
+
+NUMERICAL RESULTS
+  Max Cartesian reconstruction error      : 1.687e-13 mm
+  RMS Cartesian reconstruction error      : 6.325e-14 mm
+  Total trajectory length (desired path)  : 902.020 mm
+  Total trajectory length (FK-executed)   : 902.020 mm
+  Simulation duration                     : 15.60 s
+  Peak joint speeds (deg/s)               : [53.19, 32.2, 26.72]
+  Final payload placement error           : 6.355e-14 mm
+  Max |analytical FK - DH FK| on path     : 6.512e-14 mm
+
+NOTES
+  * 'Tracking error' compares desired Cartesian positions with FK-reconstructed positions of the
+    IK joint angles. It measures numerical consistency of IK/FK, not controller or hardware accuracy.
+  * Only the TCP position is controlled (3-DOF): gripper orientation follows from the joint angles.
+  * URDF was checked only by an XML-level FK/limits comparison, not in RViz/Gazebo/PyBullet.

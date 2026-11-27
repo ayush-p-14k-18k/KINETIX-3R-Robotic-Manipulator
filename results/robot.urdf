@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!-- 3-DOF RRR manipulator. Same geometry as the DH model (metres, radians).
+     Zero pose: arm stretched along +X, theta2 positive lifts the arm (axis -Y).
+     NOT tested in RViz/Gazebo/PyBullet. No inertial/collision tags; the effort and
+     velocity limits are PLACEHOLDERS (mandatory URDF attributes), not validated values. -->
+<robot name="arm_3dof">
+  <material name="graphite"><color rgba="0.20 0.22 0.25 1"/></material>
+  <material name="silver"><color rgba="0.85 0.88 0.91 1"/></material>
+  <material name="blue"><color rgba="0.11 0.49 0.84 1"/></material>
+
+  <link name="base_link">
+    <visual><origin xyz="0 0 0.0500"/><geometry><cylinder radius="0.0580" length="0.1000"/></geometry><material name="graphite"/></visual>
+  </link>
+
+  <link name="shoulder_link">
+    <visual><origin xyz="0 0 0"/><geometry><box size="0.0640 0.0840 0.0640"/></geometry><material name="silver"/></visual>
+  </link>
+
+  <link name="upper_arm_link">
+    <visual><origin xyz="0.1000 0 0"/><geometry><box size="0.2000 0.0380 0.0400"/></geometry><material name="silver"/></visual>
+    <visual><origin xyz="0 0 0" rpy="1.5707963 0 0"/><geometry><cylinder radius="0.0300" length="0.0920"/></geometry><material name="blue"/></visual>
+  </link>
+
+  <link name="forearm_link">
+    <visual><origin xyz="0.0750 0 0"/><geometry><box size="0.1500 0.0300 0.0340"/></geometry><material name="silver"/></visual>
+    <visual><origin xyz="0 0 0" rpy="1.5707963 0 0"/><geometry><cylinder radius="0.0240" length="0.0600"/></geometry><material name="blue"/></visual>
+  </link>
+
+  <link name="tcp_link"/>
+
+  <joint name="joint1_base_yaw" type="revolute">
+    <parent link="base_link"/><child link="shoulder_link"/>
+    <origin xyz="0 0 0.1000"/><axis xyz="0 0 1"/>
+    <limit lower="-2.9670597284" upper="2.9670597284" effort="50" velocity="2.0"/>
+  </joint>
+  <joint name="joint2_shoulder_pitch" type="revolute">
+    <parent link="shoulder_link"/><child link="upper_arm_link"/>
+    <origin xyz="0 0 0"/><axis xyz="0 -1 0"/>
+    <limit lower="-0.5235987756" upper="2.0943951024" effort="50" velocity="2.0"/>
+  </joint>
+  <joint name="joint3_elbow_pitch" type="revolute">
+    <parent link="upper_arm_link"/><child link="forearm_link"/>
+    <origin xyz="0.2000 0 0"/><axis xyz="0 -1 0"/>
+    <limit lower="-2.6179938780" upper="-0.1745329252" effort="50" velocity="2.0"/>
+  </joint>
+  <joint name="tcp_fixed" type="fixed">
+    <parent link="forearm_link"/><child link="tcp_link"/>
+    <origin xyz="0.1500 0 0"/>
+  </joint>
+</robot>
